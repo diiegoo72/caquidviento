@@ -1047,3 +1047,34 @@ body.modal-abierto { overflow: hidden; }
   .casilla.disponible:not(.abierta) .destello { opacity: 1; }
   .casilla.hoy:not(.abierta) .tapa { box-shadow: 0 4px 0 rgba(90,10,12,.22), 0 0 0 3px rgba(246,213,122,.9); }
 }
+
+/* Escrutinio (barras antes del premio de algunos juegos) */
+.escrutinio {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--papel);
+  box-shadow: inset 0 0 0 2px rgba(58, 42, 34, .12);
+  text-align: left;
+}
+.juego-cuerpo .escrutinio-titulo { margin: 0 0 8px; font-weight: 700; font-size: .95rem; text-align: center; }
+.escrutinio-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 3.2em;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: .85rem;
+  line-height: 1.15;
+}
+.escrutinio-barra { height: 12px; border-radius: 999px; background: rgba(58, 42, 34, .1); overflow: hidden; }
+.escrutinio-barra i {
+  display: block;
+  height: 100%;
+  width: var(--pct);
+  border-radius: inherit;
+  background: var(--color);
+  animation: crecerBarra 1.2s cubic-bezier(.2, .8, .3, 1) both;
+}
+.escrutinio-pct { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+@keyframes crecerBarra { from { width: 0; } }

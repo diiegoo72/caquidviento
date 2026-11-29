@@ -343,5 +343,30 @@ const JUEGOS = [
     ganar: '¡Añe-a-se-o! 🎉 Qué memoria, {MOTE}.',
     premioTitulo: 'Tu cartita 💌',
     premio: 'Escolta, Andrea.\n\nSi estás leyendo esto, es que tienes mejor memoria que yo. Que no es muy difícil, porque siempre me olvido de todo xd (menos de lo que TÚ CREES).\n\nQuedan solo 3 noches para que empiece esto de verdad y yo estoy más nervioso que tú. Tengo 25 sorpresas para ti. En cada una, algo especial que espero que te guste y demuestre lo mucho que te quiero. Y sí, ha sonado súper cursi, es lo que hay :o\n\nDicho esto, que pases un feliz sábado. Disfruta de las luces en Plasencia y descansa muuuuuucho. Voy a comerme un bombón de Lindor en tu honor. Al rey negro te lo dejo (que sé que te encanta).\n\n¡Hasta la vista, vanguardista!\n— Diego'
+  },
+  {
+    fecha: '2026-11-29',
+    tipo: 'corta',  // cortar papeletas deslizando el dedo
+    objetivo: 18,   // papeletas de PP/Vox que hay que cortar
+    segundos: 30,
+    titulo: '¡Jornada electoral! 🗳️',
+    intro: 'Escolta, {MOTE}: hoy hay elecciones y la democracia te necesita. Desliza el dedo para cortar las papeletas de PP y Vox. Ojo: si cortas una de izquierdas, resta. Corta {OBJETIVO} en {SEGUNDOS} segundos.',
+    premioIntro: 'Si ganas, te espera una carta muy importante 🌹✉️',
+    perder: [
+      'Tah como ilipollah, {MOTE}, ¡que se nos cuela la derecha! 😱',
+      'Onichan, el escrutinio no pinta bien… ¡otra vez!',
+      'Has cortado {PUNTOS}. Faltan {FALTAN} para la remontada 💪',
+      'En Génova ya están sacando el champán… ¡no lo permitas! 😤'
+    ],
+    ganar: '¡Añe-a-se-o! 🌹 La izquierda arrasa gracias a ti, {MOTE}.',
+    // Barras del «escrutinio» antes de la carta: [nombre, %, color]
+    escrutinio: [
+      ['Bloque progresista', 87, '#E30613'],
+      ['Votos a Caqui presidenta', 4, '#F2A3A3'],
+      ['PP', 7, '#1D84CE'],
+      ['Vox', 2, '#5BAE24']
+    ],
+    premioTitulo: 'Carta desde La Moncloa ✉️',
+    premio: 'Querida Andrea:\n\nTe escribo desde La Moncloa (bueno, desde el móvil de Diego, que el mío lo tiene Bolaños).\n\nQuería felicitarte personalmente por tu labor en la jornada de hoy. Gracias a tu dedo implacable, decenas de papeletas del PP y de Vox han acabado hechas confeti. Los analistas ya hablan del «efecto Caqui».\n\nComo reconocimiento, quedas nombrada Ministra de Asuntos Cariñosos, con cartera de Mimos y Chocolate. El Consejo de Ministros (Diego) lo ha aprobado por unanimidad. Pienso dedicarte un capítulo entero en mi próximo «Manual de resistencia».\n\nUn abrazo socialdemócrata,\nPedro (Sánchez, sí, ese)\n\nP. D.: Esta carta es 100 % inventada por Diego. Pero lo de ministra va en serio.'
   }
 ];
