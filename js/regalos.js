@@ -347,7 +347,7 @@ const JUEGOS = [
   {
     fecha: '2026-11-29',
     tipo: 'corta',  // cortar papeletas deslizando el dedo
-    objetivo: 18,   // papeletas de PP/Vox que hay que cortar
+    objetivo: 20,   // papeletas de PP/Vox que hay que cortar
     segundos: 30,
     titulo: '¡Jornada electoral! 🗳️',
     intro: 'Escolta, {MOTE}: hoy hay elecciones y la democracia te necesita. Desliza el dedo para cortar las papeletas de PP y Vox. Ojo: si cortas una de izquierdas, resta. Corta {OBJETIVO} en {SEGUNDOS} segundos.',
@@ -367,6 +367,6 @@ const JUEGOS = [
       ['Vox', 2, '#5BAE24']
     ],
     premioTitulo: 'Carta desde La Moncloa ✉️',
-    premio: 'Querida Andrea:\n\nTe escribo desde La Moncloa (bueno, desde el móvil de Diego, que el mío lo tiene Bolaños).\n\nQuería felicitarte personalmente por tu labor en la jornada de hoy. Gracias a tu dedo implacable, decenas de papeletas del PP y de Vox han acabado hechas confeti. Los analistas ya hablan del «efecto Caqui».\n\nComo reconocimiento, quedas nombrada Ministra de Asuntos Cariñosos, con cartera de Mimos y Chocolate. El Consejo de Ministros (Diego) lo ha aprobado por unanimidad. Pienso dedicarte un capítulo entero en mi próximo «Manual de resistencia».\n\nUn abrazo socialdemócrata,\nPedro (Sánchez, sí, ese)\n\nP. D.: Esta carta es 100 % inventada por Diego. Pero lo de ministra va en serio.'
+    premio: 'Querida Andrea:\n\nTe escribo desde La Moncloa (bueno, desde el móvil de Diego, que el mío lo tiene Bolaños).\n\nQuería felicitarte personalmente por tu labor en la jornada de hoy. Gracias a tu dedo implacable, decenas de papeletas del PP y de Vox han acabado hechas confeti. Los analistas ya hablan del «efecto Caqui».\n\nComo reconocimiento, quedas nombrada Ministra de Asuntos Cariñosos, con cartera de Mimos y Chocolate. Oficialmente es la mayor pijada jamás dicha desde Moncloa. El Consejo de Ministros (Diego) lo ha aprobado por unanimidad. Pienso dedicarte un capítulo entero en mi próximo «Manual de resistencia».\n\nUn abrazo socialdemócrata,\nPedro (Sánchez, sí, ese, el mismo, el sex symbol, el próximo presi)'
   }
 ];

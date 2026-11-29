@@ -424,7 +424,7 @@
 
     /* --- Papeletas --- */
     function lanzar(progreso) {
-      const malo = Math.random() < 0.55;
+      const malo = Math.random() < 0.5;
       const partido = (malo ? MALOS : BUENOS)[Math.floor(Math.random() * (malo ? MALOS : BUENOS).length)];
       const ancho = Math.min(W * 0.24, 104);
       const x = W * 0.15 + Math.random() * W * 0.7;
@@ -492,7 +492,7 @@
       if (proxima <= 0) {
         lanzar(progreso);
         if (Math.random() < 0.25 + progreso * 0.35) lanzar(progreso);
-        proxima = 1.0 - progreso * 0.4;
+        proxima = 0.95 - progreso * 0.4;
       }
 
       for (const p of papeletas) { p.vy += G * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; }
