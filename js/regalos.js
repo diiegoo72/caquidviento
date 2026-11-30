@@ -32,9 +32,9 @@ const REGALOS = [
   {
     dia: 1,
     tipo: 'vale',
-    titulo: 'Vale por una chocolatina',
-    texto: 'Escolta, Caquiño: para empezar diciembre con buen pie (y con azúcar). Canjeable al instante, sin colas y sin letra pequeña… bueno, con un poco de letra pequeña.',
-    condiciones: 'Tú eliges la chocolatina, yo la pago. Válido durante todo diciembre. No acumulable con los mordiscos que pienso pedirte.'
+    titulo: 'Vale por un masaje relajante',
+    texto: 'Escolta, Caquiño: ¿te acuerdas de la pista? Tus contracturas tenían los días contados… y hoy es el día. Espalda, hombros, cuello y lo que se tercie, con aceite, velitas y música relajante de fondo. Tú solo tienes que tumbarte y dejarte hacer. Añe-a-se-o 💆‍♀️',
+    condiciones: 'Duración: hasta que digas basta (o hasta que te quedes dormida, que aquí nadie va a ser juzgado). Canjeable cualquier día de diciembre. Promete que lo usarás pronto 🤞'
   },
   {
     dia: 2,
