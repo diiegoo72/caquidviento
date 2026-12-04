@@ -1,7 +1,8 @@
 /* =========================================================
    Caquiviento — Juegos del día
    Los juegos (fecha, tipo, textos y premio) están en js/regalos.js (JUEGOS).
-   Tipos: 'atrapa' (saco + regalos que caen) y 'memory' (parejas).
+   Tipos: 'atrapa' (saco + regalos que caen), 'memory' (parejas),
+   'corta' (papeletas) y 'rescata' (tocar recuerdos del disco roto).
    Usa utilidades de app.js expuestas en window.CAQUI.
    Modo prueba: ?prueba=caqui&fecha=2026-11-28T20:00  (o &juego=1 para forzarlo)
    No se guarda nada: se puede jugar las veces que quiera y al recargar empieza de cero.
@@ -57,7 +58,7 @@
       premioHTML = `<div class="juego-pista${carta}">${parrafos.map(t => `<p>${esc(t).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
       // Barras opcionales tipo «escrutinio» antes del premio
       if (Array.isArray(J.escrutinio) && J.escrutinio.length) {
-        premioHTML = `<div class="escrutinio"><p class="escrutinio-titulo">Escrutinio al 100 %</p>${J.escrutinio.map(([nombre, pct, color]) => `
+        premioHTML = `<div class="escrutinio"><p class="escrutinio-titulo">${esc(J.escrutinioTitulo || 'Escrutinio al 100 %')}</p>${J.escrutinio.map(([nombre, pct, color]) => `
           <div class="escrutinio-fila">
             <span class="escrutinio-nombre">${esc(nombre)}</span>
             <span class="escrutinio-barra"><i style="--pct:${Math.max(0, Math.min(100, +pct || 0))}%;--color:${esc(color || '#C0393B')}"></i></span>
@@ -569,7 +570,199 @@
     };
   }
 
-  const juego = J.tipo === 'memory' ? juegoMemory() : J.tipo === 'corta' ? juegoCorta() : juegoAtrapa();
+  /* =========================================================
+     Tipo «rescata»: tocar los recuerdos que salen volando de un
+     disco duro roto (+1). Los virus restan 2.
+     ========================================================= */
+  function juegoRescata() {
+    const OBJETIVO = J.objetivo || 20;
+    const SEGUNDOS = J.segundos || 30;
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lienzo = $('#juego-lienzo');
+    const ctx = lienzo.getContext('2d');
+    lienzo.hidden = false;
+    lienzo.setAttribute('aria-label', 'Juego: rescata los recuerdos');
+    elMarcador.innerHTML = `<span>💾 <strong id="juego-puntos">0</strong>/${OBJETIVO}</span><span>⏱️ <strong id="juego-tiempo">${SEGUNDOS}</strong></span>`;
+    const elPuntos = $('#juego-puntos');
+    const elTiempo = $('#juego-tiempo');
+
+    function imagen(svg) {
+      const img = new Image();
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg width="100" height="100" '));
+      return img;
+    }
+    const BUENOS = ['corazon', 'foto', 'regalo', 'caqui', 'estrella', 'corazon', 'foto'];
+    const IMG = {};
+    for (const n of [...new Set(BUENOS), 'bicho', 'disco']) IMG[n] = imagen(ICONOS[n]);
+    const COLORES = ['#FFF8EE', '#E8B64C', '#F2A3A3', '#1F9B57'];
+
+    let W = 0, H = 0, G = 0;
+    const disco = { x: 0, y: 0, tam: 110, sacudida: 0 };
+    let cosas = [], chispas = [], textos = [];
+    let puntos = 0, transcurrido = 0, proxima = 0, temblor = 0, proximaChispa = 0, jugando = false, ultimo = 0;
+
+    function ajustar() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      lienzo.width = Math.round(W * dpr); lienzo.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      G = H * 0.9;
+      disco.tam = Math.min(W * 0.3, 130);
+      disco.x = W / 2;
+      disco.y = H - disco.tam - 22;
+    }
+    window.addEventListener('resize', () => { if (!elJuego.hidden) ajustar(); });
+
+    // Un recuerdo (o un virus) sale disparado del disco
+    function lanzar(progreso) {
+      const malo = Math.random() < 0.24 + progreso * 0.14;
+      const tam = Math.min(W * 0.16, 70) * (0.9 + Math.random() * 0.2);
+      const x = disco.x + (Math.random() - 0.5) * disco.tam * 0.5;
+      const y = disco.y + disco.tam * 0.2;
+      const alturaMax = H * (0.12 + Math.random() * 0.38);
+      const vy = -Math.sqrt(2 * G * (y - alturaMax));
+      const tVuelo = 2 * -vy / G;
+      const destino = tam / 2 + Math.random() * (W - tam); // dónde caería, dentro de la pantalla
+      cosas.push({
+        tipo: malo ? 'bicho' : BUENOS[Math.floor(Math.random() * BUENOS.length)],
+        x, y, tam, vx: (destino - x) / tVuelo, vy,
+        rot: (Math.random() - 0.5) * 0.6, vr: (Math.random() - 0.5) * 2.5
+      });
+      disco.sacudida = 0.2;
+    }
+
+    function chisporroteo(x, y, n, colores, fuerza = 160) {
+      for (let i = 0; i < n; i++) {
+        const an = Math.random() * Math.PI * 2, v = fuerza * (0.5 + Math.random());
+        chispas.push({ x, y, vx: Math.cos(an) * v, vy: Math.sin(an) * v - 60, c: colores[Math.floor(Math.random() * colores.length)], vida: 0 });
+      }
+    }
+
+    // Tocar: rescata el recuerdo más cercano al dedo (radio generoso)
+    lienzo.addEventListener('pointerdown', e => {
+      if (!jugando) return;
+      let mejor = null, dMejor = Infinity;
+      for (const c of cosas) {
+        const d = Math.hypot(c.x - e.clientX, c.y - e.clientY);
+        if (d < Math.max(c.tam * 0.7, 30) && d < dMejor) { mejor = c; dMejor = d; }
+      }
+      if (!mejor) return;
+      mejor.fin = true;
+      if (mejor.tipo === 'bicho') {
+        puntos = Math.max(0, puntos - 2);
+        if (!reducido) temblor = 0.35;
+        if (navigator.vibrate) navigator.vibrate(120);
+        textos.push({ x: mejor.x, y: mejor.y, t: '-2', color: '#3A2A22', vida: 0 });
+        chisporroteo(mejor.x, mejor.y, 8, ['#6BBF3A', '#3D7A2A']);
+      } else {
+        puntos++;
+        textos.push({ x: mejor.x, y: mejor.y, t: '+1', color: '#1F9B57', vida: 0 });
+        chisporroteo(mejor.x, mejor.y, reducido ? 4 : 10, COLORES);
+      }
+      elPuntos.textContent = puntos;
+    });
+
+    function paso(t) {
+      if (!jugando) return;
+      const dt = Math.min((t - ultimo) / 1000, 0.05);
+      ultimo = t;
+      if (!document.hidden) actualizar(dt);
+      dibujar();
+      if (jugando) requestAnimationFrame(paso);
+    }
+
+    function actualizar(dt) {
+      transcurrido += dt;
+      const progreso = Math.min(transcurrido / SEGUNDOS, 1);
+      const resto = Math.max(0, Math.ceil(SEGUNDOS - transcurrido));
+      if (elTiempo.textContent !== String(resto)) elTiempo.textContent = resto;
+
+      proxima -= dt;
+      if (proxima <= 0) {
+        lanzar(progreso);
+        if (Math.random() < 0.15 + progreso * 0.3) lanzar(progreso);
+        proxima = 0.75 - progreso * 0.3;
+      }
+      // El disco echa chispas de vez en cuando
+      proximaChispa -= dt;
+      if (!reducido && proximaChispa <= 0) {
+        chisporroteo(disco.x + (Math.random() - 0.5) * disco.tam * 0.6, disco.y + disco.tam * 0.3, 4, ['#FFE38A', '#E8B64C', '#FFF8EE'], 110);
+        proximaChispa = 0.4 + Math.random() * 0.6;
+      }
+
+      for (const c of cosas) { c.vy += G * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += c.vr * dt; }
+      cosas = cosas.filter(c => !c.fin && !(c.vy > 0 && c.y > H + c.tam));
+      for (const c of chispas) { c.vida += dt; c.vy += G * 0.6 * dt; c.x += c.vx * dt; c.y += c.vy * dt; }
+      chispas = chispas.filter(c => c.vida < 0.7);
+      for (const x of textos) { x.vida += dt; x.y -= 50 * dt; }
+      textos = textos.filter(x => x.vida < 0.7);
+      temblor = Math.max(0, temblor - dt);
+      disco.sacudida = Math.max(0, disco.sacudida - dt);
+
+      if (puntos >= OBJETIVO) { jugando = false; cosas = []; dibujar(); return ganar(); }
+      if (transcurrido >= SEGUNDOS) { jugando = false; return perder({ puntos, faltan: OBJETIVO - puntos }); }
+    }
+
+    function dibujar() {
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+      if (temblor > 0) ctx.translate((Math.random() - 0.5) * 12 * temblor / 0.35, 0);
+      // Disco (detrás de lo que sale volando)
+      const sx = disco.sacudida > 0 && !reducido ? (Math.random() - 0.5) * 6 : 0;
+      ctx.drawImage(IMG.disco, disco.x - disco.tam / 2 + sx, disco.y, disco.tam, disco.tam);
+      for (const c of cosas) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        if (c.tipo !== 'bicho') { // halo crema para que se vean sobre el rojo
+          ctx.fillStyle = 'rgba(255, 248, 238, .8)';
+          ctx.beginPath(); ctx.arc(0, 0, c.tam * 0.56, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.rotate(c.rot);
+        ctx.drawImage(IMG[c.tipo], -c.tam / 2, -c.tam / 2, c.tam, c.tam);
+        ctx.restore();
+      }
+      for (const c of chispas) {
+        ctx.globalAlpha = 1 - c.vida / 0.7;
+        ctx.fillStyle = c.c;
+        ctx.fillRect(c.x - 3, c.y - 2, 6, 4);
+      }
+      ctx.globalAlpha = 1;
+      ctx.font = '700 26px Fredoka, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      for (const x of textos) {
+        ctx.globalAlpha = 1 - x.vida / 0.7;
+        ctx.fillStyle = x.color;
+        ctx.strokeStyle = '#FFF8EE';
+        ctx.lineWidth = 4;
+        ctx.strokeText(x.t, x.x, x.y);
+        ctx.fillText(x.t, x.x, x.y);
+      }
+      ctx.restore();
+    }
+
+    return {
+      texto: (t, extra = {}) => C.rellenar(String(t)
+        .replace(/\{OBJETIVO\}/g, OBJETIVO).replace(/\{SEGUNDOS\}/g, SEGUNDOS)
+        .replace(/\{PUNTOS\}/g, extra.puntos ?? 0).replace(/\{FALTAN\}/g, extra.faltan ?? OBJETIVO)),
+      preparar() { ajustar(); ctx.clearRect(0, 0, W, H); },
+      empezar() {
+        ajustar();
+        cosas = []; chispas = []; textos = [];
+        puntos = 0; transcurrido = 0; proxima = 0.3; temblor = 0; proximaChispa = 0;
+        elPuntos.textContent = '0';
+        elTiempo.textContent = SEGUNDOS;
+        jugando = true;
+        ultimo = performance.now();
+        requestAnimationFrame(paso);
+      },
+      parar() { jugando = false; },
+      // Para pruebas automáticas
+      _estado: () => ({ cosas: cosas.map(c => ({ x: c.x, y: c.y, malo: c.tipo === 'bicho' })), puntos })
+    };
+  }
+
+  const juego = J.tipo === 'memory' ? juegoMemory() : J.tipo === 'corta' ? juegoCorta()
+    : J.tipo === 'rescata' ? juegoRescata() : juegoAtrapa();
   if (C.PRUEBA) window.CAQUI.juego = juego;
 
   // Botón «Jugar otra vez» en la tarjeta de espera (todo el día del juego)

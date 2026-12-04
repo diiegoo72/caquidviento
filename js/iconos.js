@@ -217,6 +217,36 @@
       <ellipse cx="30" cy="32" rx="6" ry="9" transform="rotate(35 30 32)" fill="#fff" opacity=".35"/>`),
     estrellaAsoma: svg(`<polygon points="${puntosEstrella(50, 52, 40, 18)}" fill="${ORO}" stroke="${ORO_OSC}" stroke-width="2.5" stroke-linejoin="round"/>`),
 
+    // Juego de la disculpa: disco duro roto, virus y fotito (polaroid)
+    disco: svg(`
+      <rect x="10" y="14" width="80" height="72" rx="8" fill="#8C95A3" stroke="#5E6672" stroke-width="3"/>
+      <circle cx="47" cy="47" r="26" fill="#C9CFD8" stroke="#5E6672" stroke-width="2.5"/>
+      <circle cx="47" cy="47" r="6" fill="#5E6672"/>
+      <path d="M78 76 L60 52 L54 55" fill="none" stroke="#5E6672" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="18" cy="22" r="2.5" fill="#5E6672"/><circle cx="82" cy="22" r="2.5" fill="#5E6672"/>
+      <circle cx="18" cy="78" r="2.5" fill="#5E6672"/>
+      <path d="M30 14 L36 30 L28 40 L40 58 L34 86" fill="none" stroke="#3A2A22" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M62 24 q4 -4 8 0 M64 30 q2 -2 4 0" fill="none" stroke="#3A2A22" stroke-width="2.5" stroke-linecap="round"/>`),
+    bicho: svg(`
+      <g stroke="#3D7A2A" stroke-width="5" stroke-linecap="round">
+        <path d="M50 18 V8 M50 82 V92 M18 50 H8 M82 50 H92 M27 27 L20 20 M73 27 L80 20 M27 73 L20 80 M73 73 L80 80"/>
+      </g>
+      <g fill="#3D7A2A"><circle cx="50" cy="7" r="5"/><circle cx="50" cy="93" r="5"/><circle cx="7" cy="50" r="5"/><circle cx="93" cy="50" r="5"/>
+        <circle cx="19" cy="19" r="5"/><circle cx="81" cy="19" r="5"/><circle cx="19" cy="81" r="5"/><circle cx="81" cy="81" r="5"/></g>
+      <circle cx="50" cy="50" r="31" fill="#6BBF3A" stroke="#3D7A2A" stroke-width="3"/>
+      <circle cx="40" cy="45" r="7" fill="#fff"/><circle cx="60" cy="45" r="7" fill="#fff"/>
+      <circle cx="41" cy="46" r="3.5" fill="#3A2A22"/><circle cx="59" cy="46" r="3.5" fill="#3A2A22"/>
+      <path d="M33 36 L45 40 M67 36 L55 40" stroke="#3A2A22" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 62 Q50 56 60 62" fill="none" stroke="#3A2A22" stroke-width="3" stroke-linecap="round"/>`),
+    foto: svg(`
+      <g transform="rotate(-6 50 50)">
+        <rect x="16" y="10" width="68" height="80" rx="3" fill="${BLANCO}" stroke="#D8C8B0" stroke-width="2"/>
+        <rect x="23" y="17" width="54" height="52" fill="#9FD0E8"/>
+        <circle cx="64" cy="29" r="6" fill="${ORO}"/>
+        <path d="M23 69 L40 46 L52 60 L60 51 L77 69Z" fill="${VERDE}"/>
+        <path fill="${ROJO}" d="M50 84 C42 78 38 74 40 70 C42 66 48 67 50 71 C52 67 58 66 60 70 C62 74 58 78 50 84Z"/>
+      </g>`),
+
     // Nota musical (botón de música)
     nota: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 18.5a3 3 0 1 1-2-2.83V5.5l12-2.5v11.5a3 3 0 1 1-2-2.83V7.2l-8 1.66z"/></svg>`,
     cerrar: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>`,

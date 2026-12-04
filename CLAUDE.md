@@ -32,9 +32,13 @@ Textos fijos en `index.html` (`#espera`). En `js/regalos.js`: `FRASES_FALTA` (l�
 `js/juego.js`. Los juegos están en el array `JUEGOS` de `js/regalos.js`: cada uno con `fecha`, `tipo`, textos (`titulo`, `intro`, `premioIntro`, `perder[]`, `ganar`), `premioTitulo` y `premio` (línea en blanco = párrafo nuevo; si hay varios párrafos se pinta como carta). Tipos:
 - `'atrapa'` — saco con el dedo, regalos +1, carbón −2 (`objetivo`, `segundos`).
 - `'memory'` — 6 u 8 parejas con iconos del calendario (`parejas`, `intentos`).
-- `'corta'` — cortar papeletas deslizando el dedo: PP/Vox +1, izquierdas −2 (`objetivo`, `segundos`). Opcional en cualquier juego: `escrutinio` (barras `[nombre, %, color]` antes del premio).
+- `'corta'` — cortar papeletas deslizando el dedo: PP/Vox +1, izquierdas −2 (`objetivo`, `segundos`).
+- `'rescata'` — tocar los recuerdos que salen volando de un disco duro roto +1, virus −2 (`objetivo`, `segundos`).
+Opcional en cualquier juego: `escrutinio` (barras `[nombre, %, color]` antes del premio) y `escrutinioTitulo` (por defecto «Escrutinio al 100 %»).
 Sale **siempre** al abrir o recargar la web el día de su `fecha` (hora España); no se guarda nada, puede jugar las veces que quiera. Ese día aparece «🎮 Jugar otra vez» bajo el contador (`#jugar-otra`). Para programar otro día basta con añadir una entrada. Prueba: `?prueba=caqui&fecha=2026-11-28T20:00` o `&juego=1`. Usa `window.CAQUI` (expuesto al final de `app.js`).
-Historial: 27/11 atrapa → pista del día 1 (el día 1 será un **vale por un masaje relajante**, aún hay que ponerlo en `REGALOS`). 28/11 memory → cartita de Diego. 29/11 (elecciones) corta papeletas → escrutinio + carta de broma «de Pedro Sánchez».
+Historial: 27/11 atrapa → pista del día 1 (vale por un masaje relajante). 28/11 memory → cartita de Diego. 29/11 (elecciones) corta papeletas → escrutinio + carta de broma «de Pedro Sánchez». 4/12 rescata (Diego estuvo 1–4/12 sin ordenador por el disco duro) → carta de disculpa.
+
+Regalos ya puestos: día 1 vale masaje, día 2 foto de un recuerdo, día 3 canción de Spotify, día 4 invitación a una tarde en El Corte Inglés (semana del 7/12).
 
 **Caché:** `index.html` carga CSS/JS con `?v=N`. Al cambiar cualquier CSS/JS, sube ese número en todos los enlaces para que el móvil no use versiones viejas.
 
@@ -49,5 +53,5 @@ Historial: 27/11 atrapa → pista del día 1 (el día 1 será un **vale por un m
 ## Cómo verificar cambios
 1. Servidor local: `python -m http.server 8765 --bind 127.0.0.1` en la raíz.
 2. Modo prueba (no guarda nada): `?prueba=caqui&fecha=2026-12-14T18:00`, más `&abiertas=1,2,3` (marcar abiertas) y `&abrir=N` (abrir un regalo directamente). `?prueba=caqui&reset=1` borra el progreso.
-3. Capturas en móvil real (390×844, `isMobile`) con puppeteer-core usando el Chrome instalado (`C:/Program Files/Google/Chrome/Application/chrome.exe`), instalado en el scratchpad, no en el repo. Chrome headless por línea de comandos no baja de ~500 px de ancho, así que no sirve para capturas móviles.
+3. Capturas en móvil real (390×844, `is_mobile`) con Playwright para Python (venv en el scratchpad, no en el repo; ya no hay Node tras cambiar el disco) usando el Chrome instalado (`executable_path='C:/Program Files/Google/Chrome/Application/chrome.exe'`). Chrome headless por línea de comandos no baja de ~500 px de ancho, así que no sirve para capturas móviles.
 4. Revisa las capturas, comprueba que no hay errores de consola ni scroll horizontal y corrige antes de hacer commit.

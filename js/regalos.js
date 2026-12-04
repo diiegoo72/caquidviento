@@ -52,10 +52,12 @@ const REGALOS = [
   },
   {
     dia: 4,
-    tipo: 'vale',
-    titulo: 'Vale por un masaje de 20 minutos',
-    texto: 'Con aceite, música relajante y toda mi dedicación profesional (titulación pendiente).',
-    condiciones: 'No incluye quejas si me duermo antes que tú. Ampliable a 30 minutos a cambio de una sonrisa, Al-Caquet.'
+    tipo: 'invitacion',
+    titulo: 'Tarde en El Corte Inglés 🛍️',
+    texto: 'Escolta, Caquiño: sé que llevas días con ganas de ir, así que esta vez no hay excusas. Paseíto por todas las plantas viendo la decoración navideña, merienda en la cafetería a mi cuenta y un detallito que elijas tú (con presupuesto «razonable», onichan).\n\nYo llevo las bolsas y no me quejo ni una vez. Promete 🤞',
+    fecha: 'La semana que viene (tú eliges el día)',
+    hora: 'Cuando tú digas',
+    lugar: 'El Corte Inglés'
   },
   {
     dia: 5,
@@ -301,6 +303,9 @@ const FRASES_ESPERA = [
    se puede jugar las veces que quiera y al ganar se ve el `premio`.
    Tipos: 'atrapa' (atrapar regalos con el saco: objetivo + segundos)
           'memory' (encontrar las parejas: parejas (6 u 8) + intentos)
+          'corta' (cortar papeletas deslizando: objetivo + segundos)
+          'rescata' (tocar recuerdos del disco roto: objetivo + segundos)
+   Opcional: escrutinio (barras antes del premio) + escrutinioTitulo.
    Comodines: {MOTE}, y según el tipo {OBJETIVO} {SEGUNDOS} {PUNTOS}
    {FALTAN} (atrapa) o {INTENTOS} {TOTAL} {PAREJAS} (memory).
    En `premio`, una línea en blanco separa párrafos.
@@ -368,5 +373,31 @@ const JUEGOS = [
     ],
     premioTitulo: 'Carta desde La Moncloa ✉️',
     premio: 'Querida Andrea:\n\nTe escribo desde La Moncloa (bueno, desde el móvil de Diego, que el mío lo tiene Bolaños).\n\nQuería felicitarte personalmente por tu labor en la jornada de hoy. Gracias a tu dedo implacable, decenas de papeletas del PP y de Vox han acabado hechas confeti. Los analistas ya hablan del «efecto Caqui».\n\nComo reconocimiento, quedas nombrada Ministra de Asuntos Cariñosos, con cartera de Mimos y Chocolate. Oficialmente es la mayor pijada jamás dicha desde Moncloa. El Consejo de Ministros (Diego) lo ha aprobado por unanimidad. Pienso dedicarte un capítulo entero en mi próximo «Manual de resistencia».\n\nUn abrazo socialdemócrata,\nPedro (Sánchez, sí, ese, el mismo, el sex symbol, el próximo presi)'
+  },
+  {
+    fecha: '2026-12-04',
+    tipo: 'rescata', // tocar los recuerdos que salen del disco duro roto
+    objetivo: 20,
+    segundos: 30,
+    titulo: '¡Emergencia informática! 💾',
+    intro: 'Escolta, {MOTE}: el disco duro de Diego ha muerto y casi se lleva tus regalitos con él. Toca los recuerdos que salen volando para rescatarlos: {OBJETIVO} en {SEGUNDOS} segundos. Ojo con los virus, que restan.',
+    premioIntro: 'Si los rescatas, Diego tiene algo que decirte 🥺💌',
+    perder: [
+      'Tah como ilipollah, {MOTE}, ¡que se nos borran! 😱',
+      'Onichan, formateo inminente… ¡otra vez!',
+      'Has rescatado {PUNTOS}. Faltan {FALTAN}, ¡no te rindas! 💪',
+      'El disco hace ruidos raros… ¡date prisa, {MOTE}! 🔧',
+      'Los virus se están riendo de ti. Demuéstrales quién manda 🦠'
+    ],
+    ganar: '¡Añe-a-se-o! 💾 Recuerdos a salvo, {MOTE}.',
+    escrutinioTitulo: 'Recuperación del disco',
+    escrutinio: [
+      ['Recuerdos rescatados', 100, '#1F9B57'],
+      ['Ganas de verte', 100, '#C0393B'],
+      ['Paciencia de Caqui', 100, '#E8B64C'],
+      ['Disco duro de Diego', 0, '#8C95A3']
+    ],
+    premioTitulo: 'Perdón, mi shica 💌',
+    premio: 'Escolta, Andrea:\n\nTe debo una explicación. Hace cuatro días se me murió el disco duro del ordenador (descanse en paz, era muy joven) y me he quedado sin poder tocar el calendario. Por eso desde el día 1 no había nada nuevo aquí, y lo siento muchísimo.\n\nQue conste que no ha sido por olvido: me olvido de casi todo, pero de ti no. Me he pasado estos días pensando en las cajitas que no podías abrir y rabiando sin ordenador.\n\nPero ya está todo arreglado: los días 2, 3 y 4 te están esperando en el calendario, y el de hoy viene con plan para compensar el retraso. Gracias por tener tanta paciencia conmigo, eres la mejor del mundo. Iug, qué cursi.\n\nPromete que me perdonas 🤞\n\nBesos de fresa,\nDiego'
   }
 ];
