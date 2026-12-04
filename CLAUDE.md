@@ -45,7 +45,7 @@ Regalos ya puestos: día 1 vale masaje, día 2 vídeo biblioteca + cena en el Mi
 ## Estructura
 - `index.html` — página, metas Open Graph (URL absoluta de GitHub Pages).
 - `css/styles.css` — estilos. Paleta: rojo `#C0393B`, rosa `#F2A3A3`, crema `#F3E5CF`, verde `#1F9B57`, oro `#E8B64C`. Fuentes: Great Vibes (título), Fredoka (números/UI), Dancing Script (firma), Caveat (cartas).
-- `js/regalos.js` — regalos. Tipos: `vale`, `invitacion`, `foto`, `carta`, `cancion` (Spotify), `video` (mp4 local o `youtube`; los mp4 verticales del móvil se adaptan solos con la clase `.vertical`); combinables con `imagen`/`spotify`/`video`/`youtube`. El día 25 tiene modal especial.
+- `js/regalos.js` — regalos. Tipos: `vale`, `invitacion`, `foto`, `carta`, `cancion` (Spotify), `video` (mp4 local o `youtube`; los mp4 verticales del móvil se adaptan solos con la clase `.vertical`); combinables con `imagen`/`spotify`/`video`/`youtube`. Cualquier regalo puede llevar `quiz` (preguntas tipo test, pleno o nada, antes de ver el regalo; se pinta en `pintarQuiz` de `app.js` y el pleno se guarda en localStorage `caquiviento-quiz`). El día 25 tiene modal especial.
 - `js/app.js` — lógica: `LAYOUT` (posición, tamaño, color e ilustración de cada casilla en la rejilla de 4 columnas), fechas con `Intl` en Europe/Madrid, estados (espera / adviento / navidad), localStorage (`caquiviento-abiertas`), modal, confeti, nieve, música (mp3 o «Noche de paz» con Web Audio).
 - `js/iconos.js` — ilustraciones SVG y patrones.
 - `assets/` — `preview.png` (1200×630, se regenera desde `tools/preview.html`), `favicon.svg`, `fotos/`, y opcionalmente `video25.mp4` y `musica.mp3`. Archivos < 100 MB (límite de GitHub); fotos idealmente < 500 KB.

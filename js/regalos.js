@@ -24,6 +24,11 @@
    'spotify', 'video' o 'youtube' y se mostrarán debajo. Por ejemplo, una
    carta con una foto, o un vale con una canción.
 
+   QUIZ: cualquier regalo puede llevar quiz: { titulo, intro, preguntas:
+   [{ p, ok, mal: [3 falsas] }], perder: [...], ganar }. Al tocar la cajita
+   sale el quiz; hay que acertarlas TODAS para ver el regalo. {TOTAL},
+   {ACIERTOS} y {MOTE} valen en los textos. El pleno se recuerda.
+
    IMPORTANTE: respeta las comillas simples '...' y la coma al final de
    cada regalo. Si un texto lleva un apóstrofo, escríbelo así: \'
    ===================================================================== */
@@ -61,10 +66,27 @@ const REGALOS = [
   },
   {
     dia: 5,
-    tipo: 'cancion',
-    titulo: 'Canción del día',
-    texto: 'Ponla a todo volumen y baila un poquito, aunque sea en el sofá. Esta me recuerda a ti.',
-    spotify: 'https://open.spotify.com/track/0bYg9bo50gSsH3LtXe2SQn'
+    tipo: 'vale',
+    titulo: 'Vale por unos churros con chocolate 🍫',
+    texto: 'Has demostrado que te lo sabes todo de nosotros, así que te has ganado una merienda en condiciones: churros (o porras, no voy a discutir) mojados en chocolate bien espeso.',
+    condiciones: 'Válido cualquier tarde fría de diciembre. Prohibido decir «solo uno más» y parar.',
+    // Quiz antes del regalo: pleno o nada
+    quiz: {
+      titulo: '¿Cuánto sabes de nosotros? 🧠',
+      intro: 'Esta cajita viene con examen. Son {TOTAL} preguntas y tienes que acertarlas TODAS para abrirla. Ni una mal, {MOTE}.',
+      preguntas: [
+        // PROVISIONALES: se cambian con los datos de Diego
+        { p: '¿Dónde cenamos después de la biblioteca?', ok: 'En el Minutejo', mal: ['En el McDonald\'s', 'No cenamos', 'En casa de tu abuela'] },
+        { p: '¿De quién es la canción del día 3?', ok: 'Quevedo', mal: ['Bad Bunny', 'Rosalía', 'Manolo Escobar'] },
+        { p: '¿Adónde vamos a ir la semana que viene?', ok: 'Al Corte Inglés', mal: ['Al Mercadona', 'A Ikea', 'A la Luna'] }
+      ],
+      perder: [
+        'Has acertado {ACIERTOS} de {TOTAL}. Pleno o nada 😏',
+        '{ACIERTOS} de {TOTAL}… tah como ilipollah. Otra vez 😂',
+        'Casi, pero los churros no se regalan. {ACIERTOS}/{TOTAL}, repite 🍫'
+      ],
+      ganar: '¡Pleno! Añe-a-se-o 🎉'
+    }
   },
   {
     dia: 6,

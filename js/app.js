@@ -8,6 +8,7 @@
   const ANIO = 2026;
   const ZONA = 'Europe/Madrid';
   const CLAVE = 'caquiviento-abiertas';
+  const CLAVE_QUIZ = 'caquiviento-quiz';
   const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------------------------------------------------------
@@ -93,7 +94,7 @@
       desfase = simulado - Date.now();
     }
     if (params.get('reset') === '1') {
-      try { localStorage.removeItem(CLAVE); } catch (e) { /* sin almacenamiento */ }
+      try { localStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE_QUIZ); } catch (e) { /* sin almacenamiento */ }
     }
   }
   const ahora = () => Date.now() + desfase;
@@ -114,6 +115,20 @@
     abiertas.add(dia);
     if (PRUEBA) return;
     try { localStorage.setItem(CLAVE, JSON.stringify([...abiertas])); } catch (e) { /* ignorar */ }
+  }
+
+  /* Quizzes superados (para no repetirlos al reabrir la cajita) */
+  const quizSuperados = new Set();
+  if (!PRUEBA) {
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE_QUIZ) || '[]');
+      if (Array.isArray(g)) g.forEach(n => quizSuperados.add(+n));
+    } catch (e) { /* ignorar */ }
+  }
+  function marcarQuiz(dia) {
+    quizSuperados.add(dia);
+    if (PRUEBA) return;
+    try { localStorage.setItem(CLAVE_QUIZ, JSON.stringify([...quizSuperados])); } catch (e) { /* ignorar */ }
   }
 
   /* =========================================================
@@ -473,9 +488,20 @@
       { dia, tipo: 'carta', titulo: 'Sorpresa', texto: 'Aquí irá tu sorpresa del día ' + dia + '.' };
     r.dia = dia;
     const especial = dia === 25;
-    elContenido.innerHTML = especial ? htmlEspecial(r) : htmlRegalo(r);
     elHoja.classList.toggle('especial', especial);
+    if (r.quiz && Array.isArray(r.quiz.preguntas) && r.quiz.preguntas.length && !quizSuperados.has(dia)) pintarQuiz(r);
+    else pintarRegalo(r, especial);
 
+    focoPrevio = origen || document.activeElement;
+    elModal.hidden = false;
+    document.body.classList.add('modal-abierto');
+    elHoja.scrollTop = 0;
+    requestAnimationFrame(() => requestAnimationFrame(() => elModal.classList.add('visible')));
+    elHoja.focus({ preventScroll: true });
+  }
+
+  function pintarRegalo(r, especial) {
+    elContenido.innerHTML = especial ? htmlEspecial(r) : htmlRegalo(r);
     // Si el vídeo local no existe, mostramos un aviso bonito
     elContenido.querySelectorAll('video').forEach(v => v.addEventListener('error', () => {
       v.parentElement.outerHTML = `<div class="sin-medio"><span class="grande">🎬</span>Aquí irá el vídeo<br><small>(${esc(v.getAttribute('src').replace(/#.*$/, ''))})</small></div>`;
@@ -484,13 +510,80 @@
     elContenido.querySelectorAll('video').forEach(v => v.addEventListener('loadedmetadata', () => {
       if (v.videoHeight > v.videoWidth) v.parentElement.classList.add('vertical');
     }, { once: true }));
+  }
 
-    focoPrevio = origen || document.activeElement;
-    elModal.hidden = false;
-    document.body.classList.add('modal-abierto');
-    elHoja.scrollTop = 0;
-    requestAnimationFrame(() => requestAnimationFrame(() => elModal.classList.add('visible')));
-    elHoja.focus({ preventScroll: true });
+  /* ---------------------------------------------------------
+     Quiz antes del regalo (campo `quiz` en regalos.js).
+     Pleno o nada: si falla alguna, ve cuántas acertó y repite.
+     No se revela cuál era la buena.
+     --------------------------------------------------------- */
+  function barajar(lista) {
+    const l = [...lista];
+    for (let i = l.length - 1; i > 0; i--) {
+      const k = Math.floor(Math.random() * (i + 1));
+      [l[i], l[k]] = [l[k], l[i]];
+    }
+    return l;
+  }
+
+  function pintarQuiz(r) {
+    const Q = r.quiz;
+    const total = Q.preguntas.length;
+    const cabecera = `<p class="chip-dia">Día ${r.dia} de diciembre</p>`;
+    const conTotales = (t, aciertos = 0) => rellenar(String(t || '').replace(/\{TOTAL\}/g, total).replace(/\{ACIERTOS\}/g, aciertos));
+    let orden = [], i = 0, aciertos = 0, bloqueado = false;
+
+    function pantalla(html, boton, accion) {
+      elContenido.innerHTML = `${cabecera}<div class="quiz">${html}${boton ? `<button type="button" class="quiz-boton">${esc(boton)}</button>` : ''}</div>`;
+      if (boton) elContenido.querySelector('.quiz-boton').addEventListener('click', accion);
+      elHoja.scrollTop = 0;
+    }
+
+    function intro() {
+      pantalla(`<h2 class="regalo-titulo" id="modal-titulo">${esc(Q.titulo || '¿Cuánto sabes de nosotros?')}</h2>
+        <p class="quiz-intro">${esc(conTotales(Q.intro))}</p>`, '¡Empezar!', empezar);
+    }
+
+    function empezar() {
+      orden = barajar(Q.preguntas);
+      i = 0; aciertos = 0;
+      pregunta();
+    }
+
+    function pregunta() {
+      const q = orden[i];
+      const opciones = barajar([{ t: q.ok, ok: true }, ...(q.mal || []).map(t => ({ t, ok: false }))]);
+      bloqueado = false;
+      pantalla(`<div class="quiz-progreso" aria-label="Pregunta ${i + 1} de ${total}"><span>${i + 1}/${total}</span><i style="--pct:${(i / total) * 100}%"></i></div>
+        <h2 class="quiz-pregunta" id="modal-titulo">${esc(q.p)}</h2>
+        <div class="quiz-opciones">${opciones.map((o, k) => `<button type="button" class="quiz-opcion" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>`);
+      elContenido.querySelectorAll('.quiz-opcion').forEach(b => b.addEventListener('click', () => {
+        if (bloqueado) return;
+        bloqueado = true;
+        const o = opciones[+b.dataset.k];
+        if (o.ok) aciertos++;
+        b.classList.add(o.ok ? 'bien' : 'mal');
+        setTimeout(() => { i++; if (i < total) pregunta(); else final(); }, 650);
+      }));
+    }
+
+    function final() {
+      if (aciertos === total) {
+        marcarQuiz(r.dia);
+        const rect = elHoja.getBoundingClientRect();
+        lanzarConfeti(rect.left + rect.width / 2, rect.top + 80, 140);
+        pintarRegalo(r, false);
+        const t = elContenido.querySelector('.chip-dia');
+        if (t && Q.ganar) t.insertAdjacentHTML('afterend', `<p class="quiz-ganar">${esc(conTotales(Q.ganar, aciertos))}</p>`);
+        elHoja.scrollTop = 0;
+      } else {
+        const frases = Array.isArray(Q.perder) && Q.perder.length ? Q.perder : ['Has acertado {ACIERTOS} de {TOTAL}. Pleno o nada 😏'];
+        pantalla(`<p class="quiz-resultado"><b>${aciertos}</b>/${total}</p>
+          <p class="quiz-intro">${esc(conTotales(azar(frases), aciertos))}</p>`, 'Otra vez', empezar);
+      }
+    }
+
+    intro();
   }
 
   function cerrarModal() {
