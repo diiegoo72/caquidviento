@@ -54,7 +54,7 @@ const REGALOS = [
     dia: 4,
     tipo: 'invitacion',
     titulo: 'Tarde en El Corte Inglés 🛍️',
-    texto: 'Escolta, Caquiño: sé que llevas días con ganas de ir, así que esta vez no hay excusas. Paseíto por todas las plantas viendo la decoración navideña, merienda en la cafetería a mi cuenta y un detallito que elijas tú (con presupuesto «razonable», onichan).\n\nYo llevo las bolsas y no me quejo ni una vez. Promete 🤞',
+    texto: 'Holaaaaaaaa Andriu: un pajarito parecido a ti me ha contado que tienes ganas de ir, así que esta vez no hay excusas. Paseíto por todas las plantas disfrutando de la decoración navideña y de las súper ofertas, que siempre vemos y casi nunca aprovechamos xd. Y pasamos por el súper a por alguna gordura exótica.\n\n¿Aceptas? ¿Smash or pass? Gordiño mía, feliz viernes de mandanga, por cierto.',
     fecha: 'La semana que viene (tú eliges el día)',
     hora: 'Cuando tú digas',
     lugar: 'El Corte Inglés'
