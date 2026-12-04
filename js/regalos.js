@@ -75,10 +75,16 @@ const REGALOS = [
       titulo: '¿Cuánto sabes de nosotros? 🧠',
       intro: 'Esta cajita viene con examen. Son {TOTAL} preguntas y tienes que acertarlas TODAS para abrirla. Ni una mal, {MOTE}.',
       preguntas: [
-        // PROVISIONALES: se cambian con los datos de Diego
-        { p: '¿Dónde cenamos después de la biblioteca?', ok: 'En el Minutejo', mal: ['En el McDonald\'s', 'No cenamos', 'En casa de tu abuela'] },
-        { p: '¿De quién es la canción del día 3?', ok: 'Quevedo', mal: ['Bad Bunny', 'Rosalía', 'Manolo Escobar'] },
-        { p: '¿Adónde vamos a ir la semana que viene?', ok: 'Al Corte Inglés', mal: ['Al Mercadona', 'A Ikea', 'A la Luna'] }
+        { p: '¿Dónde nos conocimos?', ok: 'En la resi Río Tormes de Salamanca (tú de veterana)', mal: ['En la cola del Mercadona de Plasencia', 'En Tinder, pero lo negamos', 'En una fiesta Erasmus en Bilbao'] },
+        { p: '¿Qué día fue nuestro primer beso?', ok: 'El 27 de abril de 2024', mal: ['El 27 de septiembre de 2024', 'El 3 de septiembre de 2023', 'El 14 de febrero de 2024, qué original'] },
+        { p: '¿Por qué el 27 es nuestro número?', ok: 'Por el primer beso y el día que empezamos, y porque junta mi 2 con tu 7', mal: ['Porque son los minutos que aguantamos despiertos viendo una serie', 'Porque es la talla de pie de Diego', 'Porque lo dice Quevedo en una canción'] },
+        { p: '¿Quién dijo «te quiero» primero?', ok: 'Diego, y de lejos (el impaciente)', mal: ['Andrea, obviamente', 'Los dos a la vez, como en las pelis', 'Todavía nadie, estamos en ello'] },
+        { p: '¿Qué te pasó cuando viniste a León?', ok: 'Pasé un frío de muerte', mal: ['Pasé un calor horrible', 'Me perdí en la catedral', 'Me quedé a vivir en una bodega'] },
+        { p: '¿Qué te pasa justo antes de quedarte dormida?', ok: 'Te dan unos cuantos espasmos', mal: ['Hablas en sueños de Gossip Girl', 'Roncas como un tractor', 'Te pones a cantar a Quevedo'] },
+        { p: '¿Cuánto mide Diego comparado contigo?', ok: '2 cm más (aunque no lo quieras aceptar)', mal: ['Lo mismo, enano', 'Menos que tú', 'Un palmo más, mínimo'] },
+        { p: '¿Por qué dejamos siempre las series a medias?', ok: 'Porque a los 15 minutos estamos sopa', mal: ['Porque nos peleamos por el mando', 'Porque Diego hace spoilers', 'Porque se nos acaba la prueba gratis'] },
+        { p: '¿Qué peli te encanta y hemos visto juntos?', ok: 'Mamma Mia', mal: ['Titanic', 'Shrek 2', 'Fast & Furious 9'] },
+        { p: '¿Quién se tira los mejores pedos?', ok: 'Los dos, empate técnico 💨', mal: ['Solo Diego', 'Solo tú', 'Nadie, somos unos señores'] }
       ],
       perder: [
         'Has acertado {ACIERTOS} de {TOTAL}. Pleno o nada 😏',
