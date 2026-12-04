@@ -23,7 +23,7 @@ Diego irá diciendo más motes y expresiones: añádelos aquí, al array `MOTES`
 - «Iug» → de broma, justo después de decir algo demasiado empalagoso.
 - «Onichan» → comodín, vale en cualquier contexto.
 - «Añe-a-se-o» → para decir «¡bien!».
-- Otras que usa Diego al escribir: «mi shica», «de to un poco vaya», «Besos de fresa» (despedida).
+- Otras que usa Diego al escribir: «mi shica», «de to un poco vaya», «JOH!», «hacer el mangurrián», «nos lo merecemoishhh», «Besos de fresa» (despedida).
 
 ## Pantalla del contador (antes del 1/12)
 Textos fijos en `index.html` (`#espera`). En `js/regalos.js`: `FRASES_FALTA` (línea bajo el contador según las noches que quedan / última hora) y `FRASES_ESPERA` (frases que rotan cada 6 s). Tocar el mote del saludo lo cambia por otro; el saludo se encoge solo para caber en una línea (`ajustarSaludo` en `app.js`).

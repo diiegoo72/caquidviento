@@ -40,7 +40,7 @@ const REGALOS = [
     dia: 2,
     tipo: 'video',
     titulo: 'Biblioteca y Minutejo 🍟',
-    texto: 'Escolta, Caquiñoterrenal: ¿te acuerdas de este día? Toda la tarde en la biblioteca haciendo como que estudiábamos, y luego a cenar al Minutejo. Esas patatas y esos pimientos… riquísimos.\n\nMe encanta este momento porque es muy nuestro: siempre disfrutamos un montón yendo a cenar juntos los dos y haciendo el bobo. De to un poco, vaya. Promete que repetimos pronto 🤞',
+    texto: 'Escolta, Caquiñoterrenal: ¿te acuerdas de este día? Toda la tarde en la biblioteca haciendo como que estudiábamos, y luego a cenar al Minutejo. Esas patatas y esos pimientos… riquísimos. Me está dando hambre escribir esto JOH!\n\nMe encanta este momento porque es muy nuestro: siempre disfrutamos un montón yendo a cenar juntos los dos y haciendo el bobo. De to un poco, vaya. Llenar nuestros depósitos de grasa y hacer el mangurrián, vaya, nuestra esencia. Espero que volvamos pronto que nos lo merecemoishhh.',
     video: 'assets/dia2-minutejo.mp4'
   },
   {
