@@ -234,7 +234,9 @@ const MOTES = [
   'Caquet',
   'Caquiño',
   'Cagarro',
-  'Anotop'
+  'Anotop',
+  'Andriu',
+  'Gordiño'
 ];
 
 /* ---------------------------------------------------------------------

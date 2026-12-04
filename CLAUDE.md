@@ -12,9 +12,9 @@ Calendario de Adviento web, regalo de Diego para su novia Andrea ("Caqui"). Ya e
 - Mobile-first (ella usa Android/Chrome): nada debe desbordar a 360 px, áreas táctiles ≥ 44 px, respetar `prefers-reduced-motion`.
 
 ## Vocabulario nuestro (úsalo en todo texto nuevo)
-Diego irá diciendo más motes y expresiones: añádelos aquí, al array `MOTES` de `js/regalos.js` si es un mote, y úsalos en los textos. Repártelos de forma natural, sin meterlos en todas las frases.
+Diego irá diciendo más motes y expresiones: añádelos aquí, al array `MOTES` de `js/regalos.js` si es un mote, y úsalos en los textos. Repártelos con **mucha moderación**: como mucho un mote y una expresión por texto, no en cada frase (Diego lo ha pedido expresamente).
 
-**Motes de Andrea:** Caqui, Caquiñotérreo, Caquiñoterrenal, Al-Caquet, Caq, Caquet, Caquiño, Cagarro, Anotop. En `MENSAJES_BLOQUEO`, `{MOTE}` se sustituye por uno al azar (y `{N}` por el día). El saludo de la pantalla de espera también usa un mote al azar.
+**Motes de Andrea:** Caqui, Caquiñotérreo, Caquiñoterrenal, Al-Caquet, Caq, Caquet, Caquiño, Cagarro, Anotop, Andriu, Gordiño. En `MENSAJES_BLOQUEO`, `{MOTE}` se sustituye por uno al azar (y `{N}` por el día). El saludo de la pantalla de espera también usa un mote al azar.
 
 **Expresiones:**
 - «Escolta!» → para decir «escucha» u «oye».
