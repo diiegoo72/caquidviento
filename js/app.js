@@ -399,7 +399,7 @@
         title="Vídeo" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
     }
     if (r.video) {
-      return `<div class="marco-video"><video src="${esc(r.video)}" controls playsinline preload="metadata"></video></div>`;
+      return `<div class="marco-video"><video src="${esc(r.video)}#t=0.1" controls playsinline preload="metadata"></video></div>`;
     }
     return '';
   }
@@ -478,7 +478,11 @@
 
     // Si el vídeo local no existe, mostramos un aviso bonito
     elContenido.querySelectorAll('video').forEach(v => v.addEventListener('error', () => {
-      v.parentElement.outerHTML = `<div class="sin-medio"><span class="grande">🎬</span>Aquí irá el vídeo<br><small>(${esc(v.getAttribute('src'))})</small></div>`;
+      v.parentElement.outerHTML = `<div class="sin-medio"><span class="grande">🎬</span>Aquí irá el vídeo<br><small>(${esc(v.getAttribute('src').replace(/#.*$/, ''))})</small></div>`;
+    }, { once: true }));
+    // Vídeos verticales (del móvil): el marco se adapta en vez de forzar 16:9
+    elContenido.querySelectorAll('video').forEach(v => v.addEventListener('loadedmetadata', () => {
+      if (v.videoHeight > v.videoWidth) v.parentElement.classList.add('vertical');
     }, { once: true }));
 
     focoPrevio = origen || document.activeElement;

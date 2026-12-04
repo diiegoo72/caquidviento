@@ -38,14 +38,14 @@ Opcional en cualquier juego: `escrutinio` (barras `[nombre, %, color]` antes del
 Sale **siempre** al abrir o recargar la web el día de su `fecha` (hora España); no se guarda nada, puede jugar las veces que quiera. Ese día aparece «🎮 Jugar otra vez» bajo el contador (`#jugar-otra`). Para programar otro día basta con añadir una entrada. Prueba: `?prueba=caqui&fecha=2026-11-28T20:00` o `&juego=1`. Usa `window.CAQUI` (expuesto al final de `app.js`).
 Historial: 27/11 atrapa → pista del día 1 (vale por un masaje relajante). 28/11 memory → cartita de Diego. 29/11 (elecciones) corta papeletas → escrutinio + carta de broma «de Pedro Sánchez». 4/12 rescata (Diego estuvo 1–4/12 sin ordenador por el disco duro) → carta de disculpa.
 
-Regalos ya puestos: día 1 vale masaje, día 2 foto de un recuerdo, día 3 canción de Spotify, día 4 invitación a una tarde en El Corte Inglés (semana del 7/12).
+Regalos ya puestos: día 1 vale masaje, día 2 vídeo biblioteca + cena en el Minutejo (`assets/dia2-minutejo.mp4`), día 3 canción de Quevedo, día 4 invitación a una tarde en El Corte Inglés (semana del 7/12).
 
 **Caché:** `index.html` carga CSS/JS con `?v=N`. Al cambiar cualquier CSS/JS, sube ese número en todos los enlaces para que el móvil no use versiones viejas.
 
 ## Estructura
 - `index.html` — página, metas Open Graph (URL absoluta de GitHub Pages).
 - `css/styles.css` — estilos. Paleta: rojo `#C0393B`, rosa `#F2A3A3`, crema `#F3E5CF`, verde `#1F9B57`, oro `#E8B64C`. Fuentes: Great Vibes (título), Fredoka (números/UI), Dancing Script (firma), Caveat (cartas).
-- `js/regalos.js` — regalos. Tipos: `vale`, `invitacion`, `foto`, `carta`, `cancion` (Spotify), `video` (mp4 local o `youtube`); combinables con `imagen`/`spotify`/`video`/`youtube`. El día 25 tiene modal especial.
+- `js/regalos.js` — regalos. Tipos: `vale`, `invitacion`, `foto`, `carta`, `cancion` (Spotify), `video` (mp4 local o `youtube`; los mp4 verticales del móvil se adaptan solos con la clase `.vertical`); combinables con `imagen`/`spotify`/`video`/`youtube`. El día 25 tiene modal especial.
 - `js/app.js` — lógica: `LAYOUT` (posición, tamaño, color e ilustración de cada casilla en la rejilla de 4 columnas), fechas con `Intl` en Europe/Madrid, estados (espera / adviento / navidad), localStorage (`caquiviento-abiertas`), modal, confeti, nieve, música (mp3 o «Noche de paz» con Web Audio).
 - `js/iconos.js` — ilustraciones SVG y patrones.
 - `assets/` — `preview.png` (1200×630, se regenera desde `tools/preview.html`), `favicon.svg`, `fotos/`, y opcionalmente `video25.mp4` y `musica.mp3`. Archivos < 100 MB (límite de GitHub); fotos idealmente < 500 KB.

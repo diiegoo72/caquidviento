@@ -38,17 +38,17 @@ const REGALOS = [
   },
   {
     dia: 2,
-    tipo: 'carta',
-    titulo: 'Antes de empezar…',
-    texto: 'Querida Caquiñoterrenal:\n\nSi estás leyendo esto es que ya has descubierto que este diciembre viene cargadito. Durante 25 días vas a encontrar aquí un poco de todo: planes, tonterías, recuerdos y alguna que otra sorpresa que me ha costado guardar en secreto (no sabes lo difícil que es para mí).\n\nEscolta! Solo una regla: nada de abrir antes de tiempo. Lo sabré. Siempre lo sé.\n\nTe quiero mucho.'
+    tipo: 'video',
+    titulo: 'Biblioteca y Minutejo 🍟',
+    texto: 'Escolta, Caquiñoterrenal: ¿te acuerdas de este día? Toda la tarde en la biblioteca haciendo como que estudiábamos, y luego a cenar al Minutejo. Esas patatas y esos pimientos… riquísimos.\n\nMe encanta este momento porque es muy nuestro: siempre disfrutamos un montón yendo a cenar juntos los dos y haciendo el bobo. De to un poco, vaya. Promete que repetimos pronto 🤞',
+    video: 'assets/dia2-minutejo.mp4'
   },
   {
     dia: 3,
-    tipo: 'foto',
-    titulo: 'Un recuerdo bonito',
-    imagen: 'assets/fotos/ejemplo-1.svg',
-    pie: 'Aquí irá una foto nuestra (cámbiala en regalos.js)',
-    texto: 'De todas las fotos que tenemos, esta es de mis favoritas. Mírala bien, que tiene historia.'
+    tipo: 'cancion',
+    titulo: 'Nuestra canción de Quevedo 🎤',
+    texto: 'Esta nos encantó desde el primer momento y la hemos cantado juntos muchísimas veces, desafinando y haciendo el bobo como siempre.\n\nPonla a todo volumen y cántala, Caq, que yo me la sé entera. Buenos recuerdos juntos, la verdad. Iug 🤭',
+    spotify: 'https://open.spotify.com/track/1iP7aZUNvyt2EtmpjSbtRz'
   },
   {
     dia: 4,
