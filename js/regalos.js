@@ -47,7 +47,7 @@ const REGALOS = [
     dia: 3,
     tipo: 'cancion',
     titulo: 'Nuestra canción de Quevedo 🎤',
-    texto: 'Esta nos encantó desde el primer momento y la hemos cantado juntos muchísimas veces, desafinando y haciendo el bobo como siempre.\n\nPonla a todo volumen y cántala, Caq, que yo me la sé entera. Buenos recuerdos juntos, la verdad. Iug 🤭',
+    texto: 'Esta nos encantó desde el primer momento y la hemos cantado juntos muchísimas veces, desafinando y haciendo el bobo como siempre.\n\nPonla a todo volumen y cántala, Caq, que yo me la sé entera. Temón histórico de Quepedo, hace ya más de dos años, qué locura. Yeyei, buena noye bebi girl :o',
     spotify: 'https://open.spotify.com/track/1iP7aZUNvyt2EtmpjSbtRz'
   },
   {
